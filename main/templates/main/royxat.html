@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>
+        {% for maqola in maqolalar%}
+        <p>
+            {{ maqola.sarlavha }}
+            {{ maqola.muallif }}
+            {{maqola.matn }}
+            {{ maqola.korinishlar }}
+            {{ maqola.chop_etilganmi }}
+            {{ maqola.sana}}
+        </p>
+        {% endfor %}
+    </h1>
+
+
+</body>
+</html>
