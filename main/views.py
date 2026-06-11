@@ -1,13 +1,12 @@
 
-    
-
 
 from django.views.generic import ListView, DetailView, TemplateView, RedirectView
 from .models import Maqola
 
 class MaqolaList(ListView):
     model = Maqola
-    template_name = 'main/royxat.html'  # To'g'ri! Django buni templates/main/royxat.html deb o'qiydi
+
+    template_name = 'main/royxat.html' 
     context_object_name = 'maqolalar'
 
     def get_context_data(self, **kwargs):
@@ -23,12 +22,12 @@ class MaqolaList(ListView):
 
 class MaqolaDetail(DetailView):
     model = Maqola
-    template_name = 'main/detail.html'  # To'g'ri!
+    template_name = 'main/detail.html'  
     context_object_name = 'maqola'
 
 
 class AboutView(TemplateView):
-    template_name = 'main/about.html'   # To'g'ri!
+    template_name = 'main/about.html'  
 
 
 class MyRedirectView(RedirectView):       
