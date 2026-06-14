@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Haqiqatdan ham bu murojaatni oʻchirmoqchimisiz?</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Ha, oʻchirilsin</button> 
+</form>   <br> <br>
+<a href="{% url 'royxat' %}">Bekor qilish</a>
+</body>
+</html>

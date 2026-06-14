@@ -1,23 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-    <h1>
-        {% for maqola in maqolalar%}
-        <p>
-            {{ maqola.sarlavha }}
-            {{ maqola.muallif }}
-            {{maqola.matn }}
-            {{ maqola.korinishlar }}
-            {{ maqola.chop_etilganmi }}
-            {{ maqola.sana}}
-        </p>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+    th, td {
+        border: 1px solid #000; 
+        padding: 8px;           
+        text-align: left;       
+    }
+    th {
+        background-color: #f2f2f2; 
+    }
+</style>
+
+<h1>{{ sarlavha }} (Jami: {{ jami }})</h1>
+
+<a href="{% url 'create' %}">+ Yangi odam qo'shish</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ismi</th>
+            <th>Telefon raqami</th>
+            <th>Yoshi</th>
+            <th>Murojaat matni</th>
+            <th>Harakatlar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for murojaat in murojaatlar %}
+            <tr>
+                <td>{{ murojaat.ism }}</td>
+                <td>{{ murojaat.tel }}</td>
+                <td>{{ murojaat.yosh }}</td>
+                <td>{{ murojaat.murojaat }}</td>
+                <td>
+                    <a href="{% url 'update' murojaat.pk %}">Tahrirlash</a> |
+                    <a href="{% url 'delete' murojaat.pk %}">O'chirish</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5" style="color: red;">Hozircha hech qanday odam qo'shilmagan.</td>
+            </tr>
         {% endfor %}
-    </h1>
-
-
-</body>
-</html>
+    </tbody>
+</table>

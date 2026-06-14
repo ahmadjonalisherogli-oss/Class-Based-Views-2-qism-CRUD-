@@ -1,9 +1,16 @@
 from django.urls import path
-from .views import MaqolaDetail, MaqolaList, AboutView, MyRedirectView
+from .views import (
+    MurojaatList, 
+    MurojaatDetail, 
+    MurojaatCreateView, 
+    MurojaatUpdateView, 
+    MurojaatDeleteView
+)
+
 urlpatterns = [
-    path('', MaqolaList.as_view(), name='royxat'),
-    path('list/<int:pk>/', MaqolaDetail.as_view(), name='detail'),
-    path('about/', AboutView.as_view(), name='about'),
-    path('maqolalar/', MaqolaList.as_view(), name='royxat'),
-      path('redirect/', MyRedirectView.as_view(), name='redirect') 
+    path('', MurojaatList.as_view(), name='royxat'),
+    path('<int:pk>/', MurojaatDetail.as_view(), name='detail'),
+    path('create/', MurojaatCreateView.as_view(), name='create'),
+    path('<int:pk>/update/', MurojaatUpdateView.as_view(), name='update'),
+    path('<int:pk>/delete/', MurojaatDeleteView.as_view(), name='delete'),
 ]
